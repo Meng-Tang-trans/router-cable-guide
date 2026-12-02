@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>路由器接网线指南 · 插对口，网就通</title>
+<meta name="description" content="一页搞懂路由器怎么接网线：WAN/LAN 接口、接线顺序、网线选型、水晶头线序与断网排查。">
+<style>
+  :root{
+    --bg:#060f18;
+    --bg-2:#08151f;
+    --panel:#0c1d29;
+    --panel-2:#102534;
+    --line:#1d3a4d;
+    --line-soft:#152c3c;
+    --ink:#e6f3fb;
+    --ink-dim:#9db6c9;
+    --ink-mute:#6d8798;
+    --cyan:#4cc9f0;
+    --teal:#43e0c0;
+    --amber:#ffc46b;
+    --red:#ff7a7a;
+    --radius:16px;
+    --maxw:1080px;
+    --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 620px at 78% -8%, rgba(76,201,240,.16), transparent 62%),
+      radial-gradient(900px 520px at 8% 8%, rgba(67,224,192,.09), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ---------- 顶栏 ---------- */
+  header.top{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(6,15,24,.78);
+    border-bottom:1px solid rgba(29,58,77,.7);
+  }
+  .top-in{
+    max-width:var(--maxw);margin:0 auto;padding:12px 24px;
+    display:flex;align-items:center;gap:18px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+  .brand .whale{
+    width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(150deg,#4cc9f0,#1d4e86);
+    display:grid;place-items:center;font-size:15px;
+    box-shadow:0 0 0 1px rgba(76,201,240,.35), 0 6px 18px rgba(76,201,240,.22);
+  }
+  nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  nav a{
+    color:var(--ink-dim);font-size:13.5px;padding:6px 11px;border-radius:99px;
+    text-decoration:none;transition:.2s;
+  }
+  nav a:hover{color:var(--ink);background:rgba(76,201,240,.1);text-decoration:none}
+
+  /* ---------- 通用 ---------- */
+  main{max-width:var(--maxw);margin:0 auto;padding:0 24px 90px}
+  section{padding:64px 0 8px;scroll-margin-top:76px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font:600 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+    color:var(--teal);margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--teal);opacity:.7}
+  h2{font-size:clamp(22px,3vw,30px);margin:0 0 10px;letter-spacing:.5px;line-height:1.35}
+  .lede{color:var(--ink-dim);max-width:62ch;margin:0 0 28px;font-size:15px}
+  .card{
+    background:linear-gradient(180deg,var(--panel),var(--bg-2));
+    border:1px solid var(--line-soft);
+    border-radius:var(--radius);
+    padding:22px;
+  }
+  code{font-family:var(--mono);font-size:.92em;background:rgba(76,201,240,.1);border:1px solid rgba(76,201,240,.18);padding:1px 6px;border-radius:5px;color:#bfe9fb}
+  .kbd{
+    font-family:var(--mono);font-size:12px;color:var(--ink-mute);
+    border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center;
+    padding:72px 0 34px;
+  }
+  .hero h1{
+    font-size:clamp(30px,4.6vw,50px);line-height:1.18;margin:0 0 18px;letter-spacing:.5px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg,var(--cyan),var(--teal));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{color:var(--ink-dim);font-size:16px;margin:0 0 26px;max-width:44ch}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 20px;border-radius:10px;font-size:14.5px;font-weight:600;
+    border:1px solid transparent;transition:.2s;cursor:pointer;font-family:inherit;
+  }
+  .btn.primary{background:linear-gradient(135deg,#57d3f5,#2f9fd6);color:#04222f;box-shadow:0 10px 26px -10px rgba(76,201,240,.8)}
+  .btn.primary:hover{transform:translateY(-1px);text-decoration:none;filter:brightness(1.06)}
+  .btn.ghost{border-color:var(--line);color:var(--ink-dim);background:transparent}
+  .btn.ghost:hover{color:var(--ink);border-color:var(--cyan);text-decoration:none}
+  .hero-note{font-size:12.5px;color:var(--ink-mute);display:flex;gap:8px;align-items:center;margin-top:18px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);flex:none}
+
+  .diagram-wrap{
+    position:relative;border-radius:22px;padding:14px;
+    background:linear-gradient(160deg,rgba(16,37,52,.92),rgba(8,21,31,.94));
+    border:1px solid var(--line);
+    box-shadow:0 30px 70px -40px #000,inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  .diagram-wrap svg{display:block;width:100%;height:auto}
+  .diagram-tag{
+    position:absolute;left:24px;bottom:20px;
+    font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--ink-mute);
+    text-transform:uppercase;
+  }
+  .flow{stroke-dasharray:6 8;animation:dash 1.6s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-28}}
+  .pulse{animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:.95}}
+
+  /* ---------- 接口卡 ---------- */
+  .ports{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .port{
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;padding:18px;
+    transition:.22s;position:relative;overflow:hidden;
+  }
+  .port:hover{border-color:rgba(76,201,240,.45);transform:translateY(-2px)}
+  .port .icon{
+    width:38px;height:30px;border-radius:6px;border:1.5px solid var(--ink-mute);
+    display:grid;place-items:center;margin-bottom:12px;position:relative;
+  }
+  .port .icon::after{content:"";width:22px;height:11px;border-radius:2px;background:currentColor;opacity:.55}
+  .port.wan .icon{color:var(--cyan);border-color:var(--cyan)}
+  .port.lan .icon{color:var(--teal);border-color:var(--teal)}
+  .port.pwr .icon{color:var(--amber);border-color:var(--amber);border-radius:50%;width:32px;height:32px}
+  .port.pwr .icon::after{width:12px;height:12px;border-radius:50%}
+  .port h3{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .port p{margin:0;font-size:13px;color:var(--ink-dim);line-height:1.65}
+  .chip{
+    font:600 10px/1 var(--mono);letter-spacing:.1em;padding:3px 6px;border-radius:4px;
+    background:rgba(76,201,240,.12);color:#9fe4fb;border:1px solid rgba(76,201,240,.25);
+  }
+  .chip.teal{background:rgba(67,224,192,.1);color:#8defd9;border-color:rgba(67,224,192,.25)}
+  .chip.amber{background:rgba(255,196,107,.1);color:#ffd79b;border-color:rgba(255,196,107,.25)}
+  .chip.red{background:rgba(255,122,122,.1);color:#ffb3b3;border-color:rgba(255,122,122,.28)}
+
+  .callout{
+    margin-top:16px;display:flex;gap:12px;padding:14px 16px;border-radius:12px;
+    background:rgba(255,196,107,.06);border:1px solid rgba(255,196,107,.22);
+    font-size:13.5px;color:#f3dcb9;
+  }
+  .callout .mark{flex:none;font-weight:800;color:var(--amber)}
+  .callout.blue{background:rgba(76,201,240,.06);border-color:rgba(76,201,240,.22);color:#c6e8f6}
+  .callout.blue .mark{color:var(--cyan)}
+
+  /* ---------- 步骤 ---------- */
+  .steps{display:grid;gap:12px;counter-reset:step}
+  .step{
+    display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;
+    padding:20px 22px;position:relative;
+  }
+  .step::before{
+    counter-increment:step;content:counter(step,decimal-leading-zero);
+    font:700 22px/1 var(--mono);
+    color:transparent;-webkit-text-stroke:1px rgba(76,201,240,.55);
+    padding-top:2px;
+  }
+  .step h3{margin:0 0 6px;font-size:16px}
+  .step p{margin:0;color:var(--ink-dim);font-size:14px}
+  .step p + p{margin-top:6px}
+  .step .then{
+    display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.08em;color:var(--teal);
+    border:1px dashed rgba(67,224,192,.35);border-radius:5px;padding:4px 7px;margin-top:10px;
+  }
+  .step:hover{border-color:rgba(76,201,240,.32)}
+
+  /* ---------- 选线 ---------- */
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  .table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line-soft);background:var(--panel)}
+  th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  th{
+    font:600 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);
+    background:rgba(76,201,240,.05);white-space:nowrap;
+  }
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:rgba(76,201,240,.04)}
+  td:first-child{font-weight:600;white-space:nowrap}
+  .muted{color:var(--ink-mute)}
+
+  .picker{
+    margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;
+  }
+  .field{margin-bottom:16px}
+  .field > label{display:block;font-size:12.5px;color:var(--ink-mute);margin-bottom:8px;letter-spacing:.05em}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{
+    font-family:inherit;font-size:13px;padding:7px 13px;border-radius:8px;cursor:pointer;
+    background:transparent;border:1px solid var(--line);color:var(--ink-dim);transition:.18s;
+  }
+  .seg button:hover{border-color:rgba(76,201,240,.45);color:var(--ink)}
+  .seg button.on{background:rgba(76,201,240,.14);border-color:var(--cyan);color:#c9f0ff;font-weight:600}
+  .result{
+    background:linear-gradient(150deg,rgba(67,224,192,.1),rgba(76,201,240,.05));
+    border:1px solid rgba(67,224,192,.28);border-radius:14px;padding:20px;min-height:100%;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .result .label{font:600 11px/1 var(--mono);letter-spacing:.16em;color:var(--teal);margin-bottom:10px}
+  .result .pick{font-size:24px;font-weight:800;letter-spacing:.5px;margin-bottom:8px;color:#d8fff6}
+  .result p{margin:0;font-size:13.5px;color:#a9cfc7;line-height:1.7}
+  .result .why{margin-top:10px;font-size:12.5px;color:var(--ink-mute);border-top:1px dashed rgba(67,224,192,.22);padding-top:10px}
+
+  /* ---------- 线序 ---------- */
+  .pinlens{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+  .tabs{display:flex;gap:6px;margin-bottom:16px}
+  .tabs button{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;padding:6px 14px;border-radius:8px;cursor:pointer;
+    background:transparent;border:1px solid var(--line);color:var(--ink-mute);transition:.18s;
+  }
+  .tabs button.on{background:rgba(76,201,240,.13);border-color:var(--cyan);color:#c9f0ff}
+  .plug{
+    display:flex;gap:6px;padding:16px;border-radius:12px;background:#0a1620;border:1px solid var(--line);
+  }
+  .pin{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;
+    font:600 11px/1 var(--mono);color:var(--ink-mute);
+  }
+  .pin .wire{
+    width:100%;height:76px;border-radius:4px 4px 2px 2px;position:relative;
+    box-shadow:inset 0 -30px 0 rgba(0,0,0,.14);
+    transition:.25s;
+  }
+  .pin .wire::before{
+    content:"";position:absolute;left:50%;transform:translateX(-50%);
+    top:6px;width:58%;height:14px;border-radius:2px;
+    background:linear-gradient(180deg,#f6e3a4,#c39b3f 60%,#8a6522);
+    border:1px solid rgba(10,8,0,.4);opacity:.85;
+  }
+  .pin .nm{font-family:inherit;font-size:10.5px;letter-spacing:0;color:var(--ink-dim);text-align:center;line-height:1.3}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--ink-mute)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  .notes{margin:0;padding-left:18px;color:var(--ink-dim);font-size:14px}
+  .notes li{margin-bottom:10px}
+  .notes li strong{color:var(--ink)}
+
+  /* ---------- 排查 ---------- */
+  .trouble{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:start}
+  .q{border-left:2px solid var(--line);padding:2px 0 2px 16px;margin-bottom:22px}
+  .q h4{margin:0 0 6px;font-size:14.5px}
+  .q p{margin:0;font-size:13.5px;color:var(--ink-dim)}
+  .checks{background:var(--panel);border:1px solid var(--line-soft);border-radius:14px;padding:20px}
+  .checks h4{margin:0 0 4px;font-size:14.5px}
+  .checks .hint{font-size:12px;color:var(--ink-mute);margin:0 0 14px}
+  .check{
+    display:flex;gap:11px;align-items:flex-start;padding:9px 0;cursor:pointer;
+    border-bottom:1px dashed rgba(29,58,77,.7);font-size:13.5px;color:var(--ink-dim);
+  }
+  .check:last-of-type{border-bottom:none}
+  .check input{appearance:none;width:17px;height:17px;border:1.5px solid var(--line);border-radius:4px;margin:3px 0 0;flex:none;cursor:pointer;position:relative;transition:.15s;background:#0a1620}
+  .check input:checked{background:var(--teal);border-color:var(--teal)}
+  .check input:checked::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:9px;border:solid #04221d;border-width:0 2px 2px 0;transform:rotate(43deg)}
+  .check input:checked + span{color:var(--ink);text-decoration:line-through;text-decoration-color:rgba(67,224,192,.6)}
+  .bar{height:5px;border-radius:99px;background:#0a1620;overflow:hidden;margin:14px 0 8px;border:1px solid var(--line-soft)}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--teal));transition:width .35s;border-radius:99px}
+  .bar-txt{font:500 11.5px/1 var(--mono);color:var(--ink-mute);letter-spacing:.05em}
+
+  /* ---------- 结尾 ---------- */
+  .footer-card{
+    margin-top:26px;border-radius:18px;padding:34px;
+    background:
+      radial-gradient(600px 220px at 88% 0%, rgba(76,201,240,.16), transparent 70%),
+      linear-gradient(160deg,#0d2130,#08151f);
+    border:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;
+  }
+  .footer-card h3{margin:0 0 8px;font-size:19px}
+  .footer-card p{margin:0;color:var(--ink-dim);font-size:14px;max-width:52ch}
+  footer{max-width:var(--maxw);margin:0 auto;padding:28px 24px 50px;color:var(--ink-mute);font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:30px;padding-top:44px}
+    .ports{grid-template-columns:1fr 1fr}
+    .pinlens,.trouble,.picker{grid-template-columns:1fr}
+    .footer-card{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    main{padding:0 16px 60px}
+    .top-in{padding:10px 16px}
+    nav{display:none}
+    .ports{grid-template-columns:1fr}
+    .step{grid-template-columns:40px 1fr;padding:16px;gap:12px}
+    .plug{gap:3px;padding:10px}
+    .pin .wire{height:58px}
+    .pin .wire::before{height:10px}
+    .pin .wire::after{height:20px}
+    section{padding:48px 0 6px}
+
+    /* 表格改成竖排卡片，避免横向挤压 */
+    .table-wrap{border:none;background:none;overflow:visible}
+    table,tbody,tr,td{display:block;width:auto}
+    thead{display:none}
+    tbody tr{
+      background:var(--panel);border:1px solid var(--line-soft);border-radius:12px;
+      padding:8px 16px;margin-bottom:10px;
+    }
+    tbody tr:hover{background:var(--panel)}
+    td{
+      display:flex;gap:12px;border:none;padding:6px 0;font-size:13.5px;line-height:1.6;
+    }
+    td::before{
+      content:attr(data-label);flex:0 0 68px;color:var(--ink-mute);
+      font-size:12px;line-height:1.8;font-weight:400;
+    }
+    td:first-child{padding-top:8px;font-size:14.5px;color:#cfe9f7}
+    td:first-child::before{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+  @media print{
+    body{background:#fff;color:#111}
+    header.top,nav,.hero-cta,.picker,.footer-card{display:none}
+    .card,.port,.step,.checks,.table-wrap{background:#fff;border-color:#ccc}
+    *{color:#111!important;box-shadow:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><span class="whale">🐋</span>路由器接线指南</div>
+    <nav>
+      <a href="#ports">认接口</a>
+      <a href="#steps">接线顺序</a>
+      <a href="#cable">选网线</a>
+      <a href="#pinout">水晶头线序</a>
+      <a href="#trouble">断网排查</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Router Cabling · 一页通</div>
+      <h1>网线插对<em>那一个口</em><br>剩下的都省了</h1>
+      <p>WAN 进、LAN 出——路由器上最难的事，其实就这一句。下面把接口、顺序、选线和接头线序全摊开讲，照着插就行。</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#steps">从接线顺序开始 →</a>
+        <a class="btn ghost" href="#trouble">已经不通了？直接排查</a>
+      </div>
+      <div class="hero-note"><span class="dot"></span>适用于家用/小型办公路由器 · 全文约 6 分钟读完</div>
+    </div>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 520 372" role="img" aria-label="光猫接到路由器 WAN 口，路由器 LAN 口分别接电脑、交换机、无线设备的拓扑示意图">
+        <defs>
+          <linearGradient id="gbox" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#14344a"/><stop offset="1" stop-color="#0b1d2a"/>
+          </linearGradient>
+          <linearGradient id="grtr" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1b4f6b"/><stop offset="1" stop-color="#10344a"/>
+          </linearGradient>
+          <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="6" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- 连线 -->
+        <path d="M110 108 C110 145, 240 125, 240 158" fill="none" stroke="#4cc9f0" stroke-width="2.4" opacity=".85"/>
+        <path class="flow" d="M110 108 C110 145, 240 125, 240 158" fill="none" stroke="#9fe4fb" stroke-width="1.6"/>
+        <path d="M228 232 C228 262, 96 258, 96 286" fill="none" stroke="#43e0c0" stroke-width="2" opacity=".7"/>
+        <path d="M260 232 L260 286" fill="none" stroke="#43e0c0" stroke-width="2" opacity=".7"/>
+        <path d="M292 232 C292 262, 424 258, 424 286" fill="none" stroke="#43e0c0" stroke-width="2" opacity=".45" stroke-dasharray="5 7"/>
+
+        <!-- 光猫 -->
+        <g>
+          <rect x="38" y="44" width="144" height="64" rx="10" fill="url(#gbox)" stroke="#2b5873"/>
+          <circle cx="58" cy="64" r="3.5" fill="#4cc9f0"/>
+          <circle cx="70" cy="64" r="3.5" fill="#43e0c0" opacity=".8"/>
+          <text x="110" y="70" fill="#dff3ff" font-size="13" font-weight="600" text-anchor="middle" font-family="sans-serif">光猫 / 墙上网口</text>
+          <text x="110" y="90" fill="#7d9db2" font-size="10" text-anchor="middle" font-family="monospace">FIBER · MODEM</text>
+        </g>
+
+        <!-- 路由器 -->
+        <g filter="url(#glow)">
+          <rect x="176" y="158" width="152" height="74" rx="12" fill="url(#grtr)" stroke="#4cc9f0" stroke-opacity=".55"/>
+        </g>
+        <g>
+          <rect x="176" y="158" width="152" height="74" rx="12" fill="none" stroke="#4cc9f0" stroke-opacity=".9"/>
+          <text x="252" y="186" fill="#eaf9ff" font-size="14" font-weight="700" text-anchor="middle" font-family="sans-serif">路由器</text>
+          <text x="252" y="203" fill="#8fc7dd" font-size="10" text-anchor="middle" font-family="monospace">WAN 1 个 / LAN 数个</text>
+          <text x="252" y="220" fill="#5f8ba3" font-size="9.5" text-anchor="middle" font-family="monospace">192.168.1.1</text>
+          <!-- 天线 -->
+          <path d="M196 158 L186 134" stroke="#4cc9f0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+          <path d="M308 158 L318 134" stroke="#4cc9f0" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+        </g>
+
+        <!-- WAN 标签 -->
+        <g>
+          <rect x="146" y="120" width="56" height="19" rx="5" fill="#08202e" stroke="#4cc9f0" stroke-opacity=".5"/>
+          <text x="174" y="133" fill="#9fe4fb" font-size="9.5" text-anchor="middle" font-family="monospace" letter-spacing="1">WAN ↑</text>
+        </g>
+        <g>
+          <rect x="196" y="253" width="52" height="18" rx="5" fill="#07231f" stroke="#43e0c0" stroke-opacity=".45"/>
+          <text x="222" y="265.5" fill="#8defd9" font-size="9.5" text-anchor="middle" font-family="monospace" letter-spacing="1">LAN ↓</text>
+        </g>
+        <g class="pulse">
+          <circle cx="240" cy="158" r="4" fill="#9fe4fb"/>
+          <circle cx="240" cy="232" r="4" fill="#8defd9"/>
+        </g>
+
+        <!-- 终端 -->
+        <g>
+          <rect x="36" y="286" width="120" height="56" rx="9" fill="url(#gbox)" stroke="#1f4256"/>
+          <text x="96" y="310" fill="#d6ecf7" font-size="12" font-weight="600" text-anchor="middle" font-family="sans-serif">电脑 / NAS</text>
+          <text x="96" y="327" fill="#6d93a8" font-size="9.5" text-anchor="middle" font-family="monospace">LAN 口</text>
+        </g>
+        <g>
+          <rect x="200" y="286" width="120" height="56" rx="9" fill="url(#gbox)" stroke="#1f4256"/>
+          <text x="260" y="310" fill="#d6ecf7" font-size="12" font-weight="600" text-anchor="middle" font-family="sans-serif">交换机 / AP</text>
+          <text x="260" y="327" fill="#6d93a8" font-size="9.5" text-anchor="middle" font-family="monospace">扩展更多口</text>
+        </g>
+        <g>
+          <rect x="364" y="286" width="120" height="56" rx="9" fill="url(#gbox)" stroke="#1f4256" stroke-dasharray="4 4"/>
+          <text x="424" y="310" fill="#a9c6d6" font-size="12" font-weight="600" text-anchor="middle" font-family="sans-serif">手机 / 平板</text>
+          <text x="424" y="327" fill="#6d93a8" font-size="9.5" text-anchor="middle" font-family="monospace">Wi-Fi，无线</text>
+        </g>
+      </svg>
+      <span class="diagram-tag">信号方向：光猫 → WAN → 路由器 → LAN</span>
+    </div>
+  </div>
+
+  <!-- 接口 -->
+  <section id="ports">
+    <div class="eyebrow">01 · 认接口</div>
+    <h2>背板上那几个口，别插错</h2>
+    <p class="lede">所有路由器背面都长这样，四个位置记清楚，剩下的事一眼就明。WAN 只有一个，通常还会用蓝颜色单独标出来。</p>
+
+    <div class="ports">
+      <div class="port wan">
+        <div class="icon"></div>
+        <h3>WAN <span class="chip">进线口</span></h3>
+        <p>只接一根线：来自光猫或墙上网络面板。外网就从这个口进来。</p>
+      </div>
+      <div class="port lan">
+        <div class="icon"></div>
+        <h3>LAN <span class="chip teal">出线口</span></h3>
+        <p>通常 3～4 个，接电脑、电视盒子、NAS、交换机、AP。口和口之间不分顺序。</p>
+      </div>
+      <div class="port pwr">
+        <div class="icon"></div>
+        <h3>电源 <span class="chip amber">DC 口</span></h3>
+        <p>用原装电源适配器，圆孔插到底。电压电流对不上就别硬用。</p>
+      </div>
+      <div class="port">
+        <div class="icon"></div>
+        <h3>Reset <span class="chip red">别乱按</span></h3>
+        <p>小孔，长按 8～10 秒恢复出厂。按下去之前先想清楚宽带账号还记不记得。</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="mark">!</span>
+      <div><strong>WAN 和 LAN 千万别插反。</strong>WAN 插到光猫的 LAN 口上才对；把进线插进路由器 LAN 口，会出现「连着 Wi-Fi 但没网」的经典症状。</div>
+    </div>
+    <div class="callout blue">
+      <span class="mark">i</span>
+      <div>有的路由器口上印的是 <code>WAN/LAN</code> 或 <code>Internet</code>，也有支持盲插自适应的型号。不确定就看说明书那一页，或者进管理页看端口角色。</div>
+    </div>
+  </section>
+
+  <!-- 步骤 -->
+  <section id="steps">
+    <div class="eyebrow">02 · 接线顺序</div>
+    <h2>五步，按顺序来</h2>
+    <p class="lede">顺序本身不影响能不能通，但先接信号、后通电，能让你在每一步都看到灯亮起来，出问题时知道是哪一段。</p>
+
+    <div class="steps">
+      <div class="step">
+        <div>
+          <h3>光猫先通电，等指示灯稳定</h3>
+          <p>光猫的 <code>PON</code> / <code>光信号</code> 灯常亮或稳定闪烁，说明线路正常。红灯亮着，先把光纤和运营商这一段搞定，别急着碰路由器。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>一根网线：光猫 LAN 口 → 路由器 WAN 口</h3>
+          <p>这就是唯一那根「进网线」。听到「咔」一声，说明卡扣到位了。</p>
+          <p>如果家里没有光猫、只有墙上的网络面板，那就面板 → 路由器 WAN。</p>
+          <span class="then">这一根插对，成功率 80%</span>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>路由器 LAN 口 → 你的设备</h3>
+          <p>电脑、电视、NAS 各占一个口，随便挑；不够就用交换机从任意 LAN 口扩出去。</p>
+          <p>只打算用 Wi-Fi 的话，这一步可以完全跳过。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>最后插路由器电源，等 1～2 分钟</h3>
+          <p>启动期间别反复拔插。等 <code>SYS</code> 灯稳定、<code>WAN</code> 灯亮起，再去看手机能不能连上。</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>连 Wi-Fi，进管理页设置宽带</h3>
+          <p>新路由器第一次开机通常会自动跳到设置向导，按提示填宽带账号密码（PPPoE）或选自动获取（DHCP）就行。</p>
+          <p class="muted">管理地址一般印在机器底部：<code>192.168.1.1</code>、<code>192.168.0.1</code> 或 <code>tplogin.cn</code> 之类。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 选线 -->
+  <section id="cable">
+    <div class="eyebrow">03 · 选网线</div>
+    <h2>Cat5e 就够，别被术语吓到</h2>
+    <p class="lede">家用千兆宽带，一根正经的 Cat5e（超五类）就能跑满。真正拖慢网速的往往是劣质线、压坏的水晶头或者超长距离，不是「类别不够高」。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>类型</th><th>典型速率</th><th>舒适距离</th><th>什么时候用</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="类型">Cat5e 超五类</td>
+            <td data-label="典型速率">1 Gbps</td>
+            <td data-label="舒适距离">≤ 50 m</td>
+            <td data-label="什么时候用">绝大多数家庭、普通办公，够用且便宜</td>
+          </tr>
+          <tr>
+            <td data-label="类型">Cat6 六类</td>
+            <td data-label="典型速率">1 Gbps / 短距 2.5G</td>
+            <td data-label="舒适距离">≤ 55 m（2.5G）</td>
+            <td data-label="什么时候用">想留升级余量、走线在墙里不好换</td>
+          </tr>
+          <tr>
+            <td data-label="类型">Cat6a 超六类</td>
+            <td data-label="典型速率">10 Gbps</td>
+            <td data-label="舒适距离">≤ 100 m</td>
+            <td data-label="什么时候用">NAS 内网万兆、机房、装修预埋</td>
+          </tr>
+          <tr>
+            <td data-label="类型">扁平线 / 细软线</td>
+            <td data-label="典型速率">看线径，常打折</td>
+            <td data-label="舒适距离">≤ 10 m</td>
+            <td data-label="什么时候用">临时贴地走线、桌面绕线，别预埋</td>
+          </tr>
+          <tr>
+            <td data-label="类型">电话线（RJ11）</td>
+            <td data-label="典型速率" class="muted">不是网线</td>
+            <td data-label="舒适距离" class="muted">—</td>
+            <td data-label="什么时候用" class="muted">老式 ADSL 才用，别往 LAN 口里塞</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="picker">
+      <div class="card">
+        <div class="field">
+          <label>你家宽带大概多少？</label>
+          <div class="seg" data-group="speed">
+            <button data-v="100" class="on">100M 及以下</button>
+            <button data-v="1000">500M～1000M</button>
+            <button data-v="2500">2.5G 及以上</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>这一根要走多长？</label>
+          <div class="seg" data-group="len">
+            <button data-v="5" class="on">3～10 m</button>
+            <button data-v="30">10～50 m</button>
+            <button data-v="80">50 m 以上</button>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label>会不会埋在墙里、地板下？</label>
+          <div class="seg" data-group="buried">
+            <button data-v="no" class="on">不埋，看得见</button>
+            <button data-v="yes">要预埋</button>
+          </div>
+        </div>
+      </div>
+      <div class="result">
+        <div class="label">→ 推荐</div>
+        <div class="pick" id="pickName">Cat5e 超五类</div>
+        <p id="pickDesc">千兆以内的家用场景，正规品牌的 Cat5e 完全够，性价比最高。</p>
+        <div class="why" id="pickWhy">理由：100M 宽带用 Cat5e 有线跑满毫无压力，10 米内也不会有干扰问题。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 线序 -->
+  <section id="pinout">
+    <div class="eyebrow">04 · 水晶头线序</div>
+    <h2>自己压水晶头，看这一张</h2>
+    <p class="lede">两端都用 T568B，就是最常用的直通线；现在设备都能自动识别，不需要再做交叉线。压之前记得把线皮剥到刚好进接头的位置。</p>
+
+    <div class="pinlens">
+      <div class="card">
+        <div class="tabs">
+          <button data-tab="b" class="on">T568B（推荐）</button>
+          <button data-tab="a">T568A</button>
+        </div>
+        <div class="plug" id="plug"></div>
+        <div class="legend">
+          <span><i style="background:#f7a35c"></i>橙对</span>
+          <span><i style="background:#6cc98a"></i>绿对</span>
+          <span><i style="background:#5b9bf0"></i>蓝对</span>
+          <span><i style="background:#b98b6a"></i>棕对</span>
+          <span class="muted">白条 = 与同对颜色相间</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <ul class="notes">
+          <li><strong>第 1 脚在哪个位置？</strong>水晶头卡扣朝下、金属片朝上对着自己，从左往右数 1～8。</li>
+          <li><strong>为什么要成对？</strong>1-2、3-6、4-5、7-8 是四组双绞线，拆开配对会直接掉速。</li>
+          <li><strong>压完先测。</strong>有测线仪最好；没有的话插上设备，看口上的灯亮不亮、通不通。</li>
+          <li><strong>线皮要压进接头里。</strong>只压住八根芯、没压住外皮，用几次就会接触不良。</li>
+          <li><strong>一次别剥太长。</strong>露在接头外面的双绞线越长，串扰越大，剥 1.5 cm 左右刚好。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 排查 -->
+  <section id="trouble">
+    <div class="eyebrow">05 · 排查</div>
+    <h2>不通的时候，按这个顺序看</h2>
+    <p class="lede">80% 的「没网」都是物理层问题——线没插到底、插错口、线断了。先别改设置，先看灯。</p>
+
+    <div class="trouble">
+      <div>
+        <div class="q">
+          <h4>WAN 灯不亮 / 不闪</h4>
+          <p>进线这一段有问题：网线没插到底、光猫那个 LAN 口坏了、或者线本身断了。换一根成品线先试。</p>
+        </div>
+        <div class="q">
+          <h4>灯都亮，但 Wi-Fi 连上没网</h4>
+          <p>多半是 WAN 口插错了，或者宽带账号没设对。进管理页看 WAN 状态是「已连接」还是「待认证」。</p>
+        </div>
+        <div class="q">
+          <h4>有线正常，Wi-Fi 很慢</h4>
+          <p>先看连的是 2.4G 还是 5G。2.4G 穿墙好但容易堵；离路由器近就切 5G。</p>
+        </div>
+        <div class="q">
+          <h4>能上网，但速度只有百兆</h4>
+          <p>检查网线是不是只有 4 芯通、水晶头压得不好，或者面板模块按错线序。千兆需要 8 芯全通。</p>
+        </div>
+      </div>
+
+      <div class="checks">
+        <h4>开机自检清单</h4>
+        <p class="hint">插好一根勾一项，勾满就基本能上网了</p>
+        <div id="checkList"></div>
+        <div class="bar"><i id="barFill"></i></div>
+        <div class="bar-txt" id="barTxt">0 / 6 已完成</div>
+      </div>
+    </div>
+
+    <div class="footer-card">
+      <div>
+        <h3>还是不通？那就把「换一根线」当成第一招</h3>
+        <p>手里那根来路不明的网线，是家里最容易被怀疑的对象。先换一根确定好用的短线直连光猫和电脑，能上网就说明问题在路由器或线材，而不是宽带。</p>
+      </div>
+      <a class="btn primary" href="#ports">回到接口图 ↑</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>路由器接网线指南 · 一页纸版本，可直接打印</span>
+  <span class="muted">接口与线序以设备说明书为准</span>
+</footer>
+
+<script>
+(function(){
+  /* ---------- 线序 ---------- */
+  var ORDER = {
+    b: [
+      {c:'#f7a35c', n:'橙白', s:'半透明白条'},
+      {c:'#f7a35c', n:'橙'},
+      {c:'#6cc98a', n:'绿白'},
+      {c:'#5b9bf0', n:'蓝'},
+      {c:'#5b9bf0', n:'蓝白'},
+      {c:'#6cc98a', n:'绿'},
+      {c:'#b98b6a', n:'棕白'},
+      {c:'#b98b6a', n:'棕'}
+    ],
+    a: [
+      {c:'#6cc98a', n:'绿白'},
+      {c:'#6cc98a', n:'绿'},
+      {c:'#f7a35c', n:'橙白'},
+      {c:'#5b9bf0', n:'蓝'},
+      {c:'#5b9bf0', n:'蓝白'},
+      {c:'#f7a35c', n:'橙'},
+      {c:'#b98b6a', n:'棕白'},
+      {c:'#b98b6a', n:'棕'}
+    ]
+  };
+  var WHITE = {
+    '橙白':'repeating-linear-gradient(180deg,#fff 0 6px,#f7a35c 6px 12px)',
+    '绿白':'repeating-linear-gradient(180deg,#fff 0 6px,#6cc98a 6px 12px)',
+    '蓝白':'repeating-linear-gradient(180deg,#fff 0 6px,#5b9bf0 6px 12px)',
+    '棕白':'repeating-linear-gradient(180deg,#fff 0 6px,#b98b6a 6px 12px)'
+  };
+
+  var plug = document.getElementById('plug');
+  function renderPlug(key){
+    plug.innerHTML = '';
+    ORDER[key].forEach(function(p, i){
+      var d = document.createElement('div');
+      d.className = 'pin';
+      var fill = WHITE[p.n] || p.c;
+      d.innerHTML = '<div class="wire" style="background:' + fill + '"></div>' +
+                    '<span>' + (i + 1) + '</span>' +
+                    '<span class="nm">' + p.n + '</span>';
+      plug.appendChild(d);
+    });
+  }
+  renderPlug('b');
+
+  document.querySelectorAll('.tabs button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.tabs button').forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      renderPlug(btn.dataset.tab);
+    });
+  });
+
+  /* ---------- 选线助手 ---------- */
+  var state = { speed:'100', len:'5', buried:'no' };
+  var MAP = {
+    '100':   {name:'Cat5e 超五类', desc:'千兆以内的家用场景，正规品牌的 Cat5e 完全够，性价比最高。', why:'100M 宽带用 Cat5e 有线跑满毫无压力。'},
+    '1000':  {name:'Cat5e / Cat6 六类', desc:'千兆宽带选 Cat5e 也能跑满，预算宽松或想留升级余量就上 Cat6。', why:'千兆需要 8 芯全通、线材质量过关，类别只是余量。'},
+    '2500':  {name:'Cat6 六类以上', desc:'2.5G 宽带建议 Cat6 起，短距离可以用，长距离优先 Cat6a。', why:'2.5G 对线材和接头要求更高，劣质线会掉回千兆。'}
+  };
+  function updatePick(){
+    var base = MAP[state.speed];
+    var name = base.name, desc = base.desc, why = base.why;
+    if (state.len === '80' && state.speed !== '100') {
+      name = 'Cat6a 超六类';
+      desc = '距离拉长后，选高一个类别更稳，尤其是 2.5G/万兆。';
+      why = '长距离下信号衰减更明显，高类别屏蔽性能更好。';
+    }
+    if (state.buried === 'yes') {
+      name = (state.speed === '100' ? 'Cat6 六类' : 'Cat6a 超六类');
+      desc = '预埋是十年的事，一次到位，别为了省几十块以后再拆墙。';
+      why = '墙内线不可更换，优先类别和做工，其次才是长度。';
+    }
+    document.getElementById('pickName').textContent = name;
+    document.getElementById('pickDesc').textContent = desc;
+    document.getElementById('pickWhy').textContent = '理由：' + why;
+  }
+  document.querySelectorAll('.seg').forEach(function(seg){
+    seg.addEventListener('click', function(e){
+      var btn = e.target.closest('button');
+      if (!btn) return;
+      seg.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      state[seg.dataset.group] = btn.dataset.v;
+      updatePick();
+    });
+  });
+  updatePick();
+
+  /* ---------- 自检清单 ---------- */
+  var ITEMS = [
+    '光猫通电，PON / 光信号灯正常',
+    '网线插在光猫 LAN 口，不是电话口',
+    '另一端插在路由器 WAN 口（蓝口）',
+    '每根线都听到「咔」的一声卡住',
+    '路由器 WAN 灯已亮起',
+    '设备连的是自家 Wi-Fi，不是邻居的'
+  ];
+  var list = document.getElementById('checkList');
+  ITEMS.forEach(function(t, i){
+    var label = document.createElement('label');
+    label.className = 'check';
+    label.innerHTML = '<input type="checkbox" data-i="' + i + '"><span>' + t + '</span>';
+    list.appendChild(label);
+  });
+  function refresh(){
+    var done = list.querySelectorAll('input:checked').length;
+    var pct = Math.round(done / ITEMS.length * 100);
+    document.getElementById('barFill').style.width = pct + '%';
+    document.getElementById('barTxt').textContent = done + ' / ' + ITEMS.length + ' 已完成';
+  }
+  list.addEventListener('change', refresh);
+  refresh();
+})();
+</script>
+</body>
+</html>
